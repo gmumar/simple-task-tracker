@@ -11,7 +11,14 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
   const [description, setDescription] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
+  const [startDate, setStartDate] = useState('');
   const [direction, setDirection] = useState(0);
+
+  const isAtCurrentWeek = useMemo(() => {
+    const viewedWeekStart = startOfWeek(currentDate, { weekStartsOn: 1 }).getTime();
+    const todayWeekStart = startOfWeek(new Date(), { weekStartsOn: 1 }).getTime();
+    return viewedWeekStart >= todayWeekStart;
+  }, [currentDate]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -29,6 +36,7 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
   };
 
   const handleNextWeek = () => {
+    if (isAtCurrentWeek) return;
     setDirection(1);
     setCurrentDate(addWeeks(currentDate, 1));
   };
@@ -38,7 +46,10 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
     if (!title.trim()) return;
 
     if (editingTask) {
-      await updateTask(editingTask.id, title, description);
+      const original = new Date(editingTask.created_at);
+      const next = new Date(`${startDate}T00:00:00`);
+      next.setHours(original.getHours(), original.getMinutes(), original.getSeconds(), original.getMilliseconds());
+      await updateTask(editingTask.id, title, description, next.getTime());
     } else {
       const weekStart = format(startOfWeek(currentDate, { weekStartsOn: 1 }), 'yyyy-MM-dd');
       await addTask(title, description, weekStart);
@@ -46,6 +57,7 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
 
     setTitle('');
     setDescription('');
+    setStartDate('');
     setShowModal(false);
     setEditingTask(null);
     onTasksUpdated();
@@ -55,6 +67,7 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
     setEditingTask(task);
     setTitle(task.title);
     setDescription(task.description || '');
+    setStartDate(format(new Date(task.created_at), 'yyyy-MM-dd'));
     setShowModal(true);
   };
 
@@ -62,6 +75,7 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
     setEditingTask(null);
     setTitle('');
     setDescription('');
+    setStartDate('');
     setShowModal(true);
   };
 
@@ -111,7 +125,7 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
     });
     // Sort each group by date
     Object.keys(groups).forEach(key => {
-      groups[key].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      groups[key].sort((a, b) => a.created_at - b.created_at);
     });
     return groups;
   }, [tasks]);
@@ -158,7 +172,7 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
               <span className={styles.currentWeek}>
                 Week of {format(startOfWeek(currentDate, { weekStartsOn: 1 }), 'MMM do, yyyy')}
               </span>
-              <button onClick={handleNextWeek} className={styles.navButton} aria-label="Next Week">
+              <button onClick={handleNextWeek} className={styles.navButton} aria-label="Next Week" disabled={isAtCurrentWeek}>
                 <ChevronRight size={20} />
               </button>
             </div>
@@ -300,6 +314,17 @@ export default function WeekView({ currentDate, setCurrentDate, tasks, onTasksUp
                 onChange={(e) => setDescription(e.target.value)}
                 className={styles.modalTextarea}
               />
+              {editingTask && (
+                <label className={styles.modalDateLabel}>
+                  Start date
+                  <input
+                    type="date"
+                    value={startDate}
+                    onChange={(e) => setStartDate(e.target.value)}
+                    className={styles.modalInput}
+                  />
+                </label>
+              )}
               <button type="submit" className={styles.submitBtn}>
                 {editingTask ? 'Update Task' : 'Create Task'}
               </button>

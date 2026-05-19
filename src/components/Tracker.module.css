@@ -162,6 +162,16 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
+.navButton:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.navButton:disabled:hover {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
 .currentWeek {
   font-size: 1.5rem;
   font-weight: 800;
@@ -469,7 +479,62 @@
   box-shadow: 0 15px 30px rgba(58, 123, 213, 0.4);
 }
 
+.rangePresets {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.rangePresetBtn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-speed);
+}
+
+.rangePresetBtn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.modalDateLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+}
+
 /* Stats */
+.totalCreatedCard {
+  margin: 2.5rem 2.5rem 0;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+}
+
+.totalCreatedValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  background: var(--grad-blue-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

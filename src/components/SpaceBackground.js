@@ -90,7 +90,7 @@ const TrailPoint = ({ time, offset, speed, rotationSpeed, radius, size, color, d
   });
 
   const scale = useTransform(angleTransform, a => {
-    return ((0.5 + Math.cos(a) * 0.5) * 0.8 + 0.2) * (1 - delay / 1000); 
+    return ((0.5 + Math.cos(a) * 0.5) * 0.8 + 0.2) * (1 - delay / 1200); 
   });
 
   const opacity = useTransform(angleTransform, a => {
@@ -122,13 +122,21 @@ const HelicalParticle = ({ offset, speed, rotationSpeed, radius, size, color }) 
   
   const trail = [
     { delay: 60, opacity: 0.8 },
-    { delay: 120, opacity: 0.6 },
-    { delay: 180, opacity: 0.4 },
-    { delay: 240, opacity: 0.3 },
-    { delay: 300, opacity: 0.2 },
-    { delay: 360, opacity: 0.15 },
-    { delay: 420, opacity: 0.1 },
-    { delay: 480, opacity: 0.05 },
+    { delay: 120, opacity: 0.7 },
+    { delay: 180, opacity: 0.6 },
+    { delay: 240, opacity: 0.5 },
+    { delay: 300, opacity: 0.4 },
+    { delay: 360, opacity: 0.35 },
+    { delay: 420, opacity: 0.3 },
+    { delay: 480, opacity: 0.25 },
+    { delay: 540, opacity: 0.2 },
+    { delay: 600, opacity: 0.18 },
+    { delay: 660, opacity: 0.15 },
+    { delay: 720, opacity: 0.12 },
+    { delay: 780, opacity: 0.1 },
+    { delay: 840, opacity: 0.08 },
+    { delay: 900, opacity: 0.06 },
+    { delay: 960, opacity: 0.04 },
   ];
 
   return (
@@ -194,7 +202,7 @@ export default function SpaceBackground({ tasks = [] }) {
         speed: 30 + (absS % 40),
         rotationSpeed: 5000 + (absS % 5000),
         radius: 20 + (absS % 50),
-        size: 4 + (absS % 8),
+        size: 8 + (absS % 16),
         yPos: 10 + (absS % 80), // Randomized Y position (10% to 90%)
         color: getStatusColor(task.status)
       };

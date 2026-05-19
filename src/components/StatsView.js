@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { getStats } from '@/app/actions';
-import { format, subDays, startOfDay, endOfDay } from 'date-fns';
+import { format, subDays, subYears, startOfDay, endOfDay } from 'date-fns';
 import { Calendar as CalendarIcon, Copy, X, CheckCircle } from 'lucide-react';
 import styles from './Tracker.module.css';
 
@@ -12,7 +12,8 @@ export default function StatsView() {
     win: { count: 0, tasks: [] }, 
     lose: { count: 0, tasks: [] }, 
     cancelled: { count: 0, tasks: [] }, 
-    complete: { count: 0, tasks: [] } 
+    complete: { count: 0, tasks: [] },
+    totalCreated: 0
   });
   const [loading, setLoading] = useState(true);
   const [detailStatus, setDetailStatus] = useState(null); // 'win', 'lose', etc.
@@ -61,23 +62,42 @@ export default function StatsView() {
           <CalendarIcon size={20} style={{ opacity: 0.5 }} />
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Performance Lookup</h2>
         </div>
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-          <input 
-            type="date" 
-            className={styles.input} 
-            style={{ width: 'auto', padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-          />
-          <span style={{ opacity: 0.3 }}>to</span>
-          <input 
-            type="date" 
-            className={styles.input} 
-            style={{ width: 'auto', padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-          />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <input 
+              type="date" 
+              className={styles.input} 
+              style={{ width: 'auto', padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+            />
+            <span style={{ opacity: 0.3 }}>to</span>
+            <input 
+              type="date" 
+              className={styles.input} 
+              style={{ width: 'auto', padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+            />
+          </div>
+          <div className={styles.rangePresets}>
+            <button type="button" className={styles.rangePresetBtn} onClick={() => {
+              const today = new Date();
+              setStartDate(format(subDays(today, 6), 'yyyy-MM-dd'));
+              setEndDate(format(today, 'yyyy-MM-dd'));
+            }}>Last week from today</button>
+            <button type="button" className={styles.rangePresetBtn} onClick={() => {
+              const today = new Date();
+              setStartDate(format(subYears(today, 1), 'yyyy-MM-dd'));
+              setEndDate(format(today, 'yyyy-MM-dd'));
+            }}>Last year from today</button>
+          </div>
         </div>
+      </div>
+
+      <div className={styles.totalCreatedCard}>
+        <div className={styles.totalCreatedValue}>{stats.totalCreated || 0}</div>
+        <div className={styles.statLabel}>Total Tasks Created</div>
       </div>
 
       <div className={styles.statsGrid} style={{ padding: '2.5rem' }}>
