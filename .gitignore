@@ -45,3 +45,10 @@ next-env.d.ts
 *.sqlite-journal
 *.sqlite-shm
 *.sqlite-wal
+
+# evidence data never leaves this machine
+/backups/
+/exports/
+*.sqlite*
+src/collectors/private/*
+!src/collectors/private/.gitkeep

@@ -26,7 +26,7 @@
   align-items: flex-start;
   gap: 0.5rem;
   padding: 0.5rem 0;
-  border-left: 3px solid var(--column-color, rgba(255, 255, 255, 0.1));
+  border-left: 3px solid var(--column-color, var(--line-2));
   padding-left: 1rem;
   border-bottom: none;
 }
@@ -40,7 +40,7 @@
   padding-bottom: 1rem;
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  scrollbar-color: var(--line-2) transparent;
 }
 
 .columnTasks::-webkit-scrollbar {
@@ -48,7 +48,7 @@
 }
 
 .columnTasks::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--line-2);
   border-radius: 4px;
 }
 
@@ -62,7 +62,7 @@
 
 .columnCount {
   font-size: 0.7rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint-2);
   padding: 0.1rem 0.5rem;
   border-radius: 10px;
   color: var(--text-secondary);
@@ -108,16 +108,16 @@
   height: 44px;
   border-radius: 14px;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--tint-2);
+  border: 1px solid var(--line);
   transition: all var(--transition-speed);
 }
 
 .iconButton:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--tint-3);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 15px var(--shadow-color);
 }
 
 .iconButtonActive {
@@ -128,13 +128,13 @@
 }
 
 .mainCard {
-  background: rgba(26, 29, 38, 0.4);
+  background: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--card-border);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--card-shadow);
 }
 
 .navRow {
@@ -142,8 +142,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--tint-1);
+  border-bottom: 1px solid var(--line);
 }
 
 .navButton {
@@ -159,7 +159,7 @@
 
 .navButton:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint-2);
 }
 
 .navButton:disabled {
@@ -186,8 +186,8 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--tint-1);
+  border: 1px solid var(--line);
   border-radius: 12px;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -213,10 +213,10 @@
 }
 
 .taskCard:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--tint-2);
+  border-color: var(--line-2);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px var(--shadow-color);
 }
 
 .taskCard[style*="--status-color"] {
@@ -303,8 +303,8 @@
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--tint-1);
+  border: 1px solid var(--line);
   transition: all var(--transition-speed);
   opacity: 0.6;
 }
@@ -312,8 +312,8 @@
 .taskBtn:hover {
   opacity: 1;
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  background: var(--tint-3);
+  box-shadow: 0 4px 10px var(--shadow-color);
 }
 
 .btnWin { color: var(--status-win); }
@@ -321,7 +321,7 @@
 .btnCancel { color: var(--status-cancelled); }
 .btnComplete { color: var(--status-complete); }
 .btnDelete { color: var(--status-lose); opacity: 0.6; }
-.btnReopen { color: #ffffff; opacity: 1; }
+.btnReopen { color: var(--reopen-color); opacity: 1; }
 
 .taskBtn:hover.btnDelete {
   background: var(--status-lose);
@@ -330,7 +330,7 @@
 }
 
 .taskBtn:hover.btnReopen {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--tint-3);
 }
 
 .statusBadge {
@@ -379,7 +379,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: var(--modal-overlay);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -395,7 +395,7 @@
   background: var(--surface-color);
   border: 1px solid var(--surface-border);
   border-radius: 24px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 30px 60px var(--shadow-color);
   animation: modalEnter 0.3s ease-out;
 }
 
@@ -421,7 +421,7 @@
   padding: 1.2rem;
   border-radius: 12px;
   border: 1px solid var(--surface-border);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--field-bg);
   color: var(--text-primary);
   font-size: 1rem;
   width: 100%;
@@ -435,7 +435,7 @@
 .modalInput:focus, .modalTextarea:focus {
   outline: none;
   border-color: var(--accent-color);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--field-bg-focus);
 }
 
 /* Add Task Form Elements (Shared with Modal) */
@@ -449,7 +449,7 @@
   padding: 1.2rem 1.5rem;
   border-radius: 16px;
   border: 1px solid var(--surface-border);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--field-bg);
   color: var(--text-primary);
   font-size: 1rem;
   transition: all var(--transition-speed);
@@ -458,7 +458,7 @@
 .input:focus {
   outline: none;
   border-color: var(--accent-color);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--field-bg-focus);
 }
 
 .submitBtn {
@@ -490,7 +490,7 @@
   padding: 0.4rem 0.9rem;
   border-radius: 10px;
   border: 1px solid var(--surface-border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--tint-2);
   color: var(--text-secondary);
   font-size: 0.75rem;
   font-weight: 600;
@@ -500,7 +500,7 @@
 
 .rangePresetBtn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--tint-3);
   transform: translateY(-1px);
 }
 
@@ -520,8 +520,8 @@
   margin: 2.5rem 2.5rem 0;
   padding: 1.5rem 2rem;
   text-align: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--tint-1);
+  border: 1px solid var(--line);
   border-radius: 20px;
 }
 
@@ -545,16 +545,16 @@
 .statCard {
   padding: 2.5rem;
   text-align: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--tint-1);
+  border: 1px solid var(--line);
   border-radius: 20px;
   transition: all var(--transition-speed);
 }
 
 .statCard:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint-2);
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .statValue {
@@ -580,3 +580,548 @@
   align-items: flex-end;
 }
 
+
+/* ---------- Additions: L6 evidence, in the same style ---------- */
+
+.navIconWrap {
+  position: relative;
+}
+
+.navBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--status-lose);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card: project, impact and a gentle prompt */
+.taskMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.taskPill {
+  padding: 0.1rem 0.5rem;
+  border-radius: 8px;
+  background: var(--tint-2);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  opacity: 0.8;
+}
+
+.taskImpact {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--status-complete);
+  margin-bottom: 0.5rem;
+}
+
+.taskPrompt {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--prompt-color, var(--status-win));
+  padding: 0.15rem 0.55rem;
+  margin-bottom: 0.6rem;
+  border-radius: 8px;
+  border: 1px dashed var(--prompt-color, var(--status-win));
+  opacity: 0.85;
+  transition: all var(--transition-speed);
+}
+
+.taskPrompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.taskPrompts .taskPrompt {
+  margin-bottom: 0;
+}
+
+.taskPrompt:hover {
+  opacity: 1;
+  background: var(--tint-2);
+}
+
+/* Modal: scrolls when evidence is open */
+.modalScroll {
+  max-width: 560px;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+.modalSubtle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: -1rem;
+}
+
+.addRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.addRowLabel {
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--tint-1);
+  border: 1px solid var(--line);
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+}
+
+.groupRemove {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  transition: all var(--transition-speed);
+}
+
+.groupRemove:hover {
+  opacity: 1;
+  color: var(--status-lose);
+  background: var(--tint-2);
+}
+
+.groupHint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.fieldRow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.smallInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.smallInput:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+select.smallInput {
+  flex: 0 0 auto;
+}
+
+textarea.smallInput {
+  min-height: 70px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.narrow {
+  flex: 0 0 90px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.itemText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.removeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.removeBtn:hover {
+  opacity: 1;
+  color: var(--status-lose);
+  background: var(--tint-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chipToggle {
+  padding: 0.3rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--tint-2);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all var(--transition-speed);
+}
+
+.chipToggle:hover {
+  color: var(--text-primary);
+}
+
+.chipToggle[aria-pressed='true'] {
+  background: var(--grad-blue-purple);
+  color: white;
+  border-color: transparent;
+}
+
+.chipLabel {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.formFoot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.formFoot .submitBtn {
+  margin-top: 0;
+}
+
+/* Stats additions */
+.detailImpact {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--status-complete);
+  margin-top: 0.3rem;
+}
+
+/* Popups (Sheet) share the task popup look */
+.sheetKicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.sheetBody {
+  display: block;
+}
+
+/* Stats: "Toward L6" and Projects, below the status counts */
+.missionSection {
+  padding: 0 2.5rem 2.5rem;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.sectionHead > :last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+}
+
+.sectionSub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.missionValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: 0.4rem;
+}
+
+.missionOf {
+  font-size: 1.2rem;
+  opacity: 0.45;
+  margin-left: 0.1rem;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--tint-1);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent-color);
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all var(--transition-speed);
+}
+
+.projectCard:hover {
+  background: var(--tint-2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.projectAdd {
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 0.4rem;
+  min-height: 120px;
+  border: 1px dashed var(--line-2);
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.projectStats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.projectStats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.attentionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.attentionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--tint-2);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.attentionRow:hover {
+  background: var(--tint-3);
+  text-decoration: none;
+}
+
+.attentionTitle {
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Week: banner for inbox items, inside the board */
+.inboxBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.25rem 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px dashed var(--accent-color);
+  background: var(--tint-1);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  width: calc(100% - 3rem);
+  transition: all var(--transition-speed);
+}
+
+.inboxBanner:hover {
+  background: var(--tint-2);
+}
+
+.inboxBanner strong {
+  color: var(--accent-color);
+}
+
+.taskPillLink {
+  cursor: pointer;
+  color: inherit;
+}
+
+.taskPillLink:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-color);
+}
+
+/* Project and people pages: same card, with a back button */
+.subTitle {
+  flex: 1;
+  margin-left: 0.75rem;
+}
+
+.subTitleCrumb {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.subTitleCrumb a {
+  color: inherit;
+}
+
+/* Week: title plus the one-line L6 summary */
+.weekTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.pulse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.2rem 0.75rem;
+  border-radius: 10px;
+  transition: all var(--transition-speed);
+}
+
+.pulse:hover {
+  background: var(--tint-2);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.pulse strong {
+  color: var(--text-primary);
+}
+
+.pulseFix,
+.pulseFix strong {
+  color: var(--status-win);
+}
+
+.subBody {
+  padding: 2rem;
+}
+
+@media (max-width: 900px) {
+  .missionGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .subBody,
+  .missionSection {
+    padding: 1rem;
+  }
+  .navRow {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+}

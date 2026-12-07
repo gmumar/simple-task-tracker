@@ -1,24 +1,26 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { Atkinson_Hyperlegible_Next } from 'next/font/google';
+import './globals.css';
+import { ThemeProvider } from '@/components/ThemeProvider';
+import AppShell from '@/components/AppShell';
 
-const font = Plus_Jakarta_Sans({ 
-  subsets: ["latin"],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta'
+// Atkinson Hyperlegible: designed for readability. Self-hosted by next/font at build time.
+const font = Atkinson_Hyperlegible_Next({
+  subsets: ['latin'],
+  variable: '--font-atkinson',
+  adjustFontFallback: false, // Next has no fallback metrics for this font
 });
 
 export const metadata = {
-  title: "Work Tracker",
-  description: "A beautiful, modern work tracker",
+  title: 'Work Tracker',
+  description: 'A simple work tracker that helps at review time',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${font.className} antialiased`}>
+    <html lang="en" className={font.variable} suppressHydrationWarning>
+      <body className={font.className}>
         <ThemeProvider>
-          {children}
+          <AppShell>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>
